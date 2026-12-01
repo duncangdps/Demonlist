@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Example Level",
+    "id": "1234567",
+    "creator": "SomeCreator",
+    "verifier": "YourName",
+    "video": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  }
+]
