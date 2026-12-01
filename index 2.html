@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demonlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--panel:#161a22;--line:#2a303c;--text:#eef0f5;--mute:#8f98ad;--acc:#e0453a;--glow:#e0453a55;--gold:#f5c542;--silver:#cfd6e4;--bronze:#d98a4e}
+[data-theme=light]{--bg:#f4f5f8;--panel:#fff;--line:#cfd3dd;--text:#1b1e26;--mute:#667088;--glow:#e0453a33}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:500 15px/1.45 Montserrat,system-ui,sans-serif;min-height:100vh;
+ background:radial-gradient(900px 420px at 50% -120px,var(--glow),transparent 70%),var(--bg);background-attachment:fixed}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));
+ background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 26px Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase}.logo span{color:var(--acc)}
+.hbtns{display:flex;gap:8px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 13px;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:.15s}
+button:hover{filter:brightness(1.12)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+button.danger{background:#7a2822}
+.hero{max-width:1100px;margin:0 auto;padding:34px 18px 8px;text-align:center}
+.hero h1{font:700 clamp(40px,9vw,72px)/1 Oswald,sans-serif;margin:0;text-transform:uppercase;letter-spacing:2px}
+.hero h1 span{color:var(--acc);text-shadow:0 0 28px var(--acc)}
+.hero p{color:var(--mute);margin:10px 0 18px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px dashed var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mute)}
+.chip b{color:var(--text)}
+.bar{max-width:1100px;margin:22px auto 0;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;flex:1;border:1px dashed var(--line);background:var(--panel);border-radius:10px;overflow:hidden;min-width:260px}
+.tab{flex:1;text-align:center;padding:12px 6px;cursor:pointer;font-weight:700;color:var(--mute);border-bottom:3px solid transparent}
+.tab small{opacity:.7;font-weight:500}
+.tab.on{color:var(--text);border-bottom-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.search{flex:1 1 200px;padding:11px 14px;background:var(--panel);color:var(--text);border:1px dashed var(--line);border-radius:10px;font:inherit}
+.grid{max-width:1100px;margin:18px auto 60px;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--panel);border:1px dashed var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;position:relative;
+ box-shadow:0 6px 24px #0003;animation:in .45s both}
+.card:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 12px 34px var(--glow)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.th{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#3a1511,#120a0a);overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);transition:transform .4s}
+.card:hover .th img{transform:scale(1.06)}
+.ph{height:100%;display:grid;place-items:center;font:700 30px Oswald,sans-serif;color:#ffffff55;padding:10px;text-align:center}
+.badge{position:absolute;top:10px;left:10px;font:700 20px Oswald,sans-serif;background:#000b;color:#fff;padding:2px 12px;border-radius:8px;border:1px solid #fff3}
+.r1 .badge{background:var(--gold);color:#000}.r2 .badge{background:var(--silver);color:#000}.r3 .badge{background:var(--bronze);color:#000}
+.r1{box-shadow:0 0 0 1px var(--gold),0 10px 34px #f5c54233}
+.body{padding:0 18px 16px;margin-top:-26px;position:relative}
+.body h3{margin:0;font:700 26px Oswald,sans-serif;letter-spacing:.5px}
+.sub{color:var(--mute);font-size:14px}.sub u{text-decoration:underline dotted;color:var(--text)}
+.pts{margin-top:6px;font-size:13px;color:var(--acc);font-weight:800}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 0}
+dialog{background:var(--panel);color:var(--text);border:1px dashed var(--line);border-radius:14px;width:min(560px,94vw);padding:18px;max-height:92vh}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:10px;margin:12px 0;background:#000}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;font-weight:700}
+.stat b{display:block;color:var(--mute);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+label{display:block;margin:10px 0 4px;color:var(--mute);font-size:13px}
+input{width:100%;padding:9px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+.actions{display:flex;gap:8px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--acc);padding:10px 16px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Demon<span>list</span></div>
+  <div class="hbtns">
+    <button id="addBtn" style="display:none">+ Add</button>
+    <button class="ghost" id="themeBtn" aria-label="Toggle theme">🌙</button>
+    <button class="ghost" id="setBtn">⚙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>The <span>Demonlist</span></h1>
+  <p>The hardest levels in our GDPS, ranked.</p>
+  <div class="chips" id="chips"></div>
+</section>
+<div class="bar">
+  <div class="tabs" id="tabs"></div>
+  <input class="search" id="q" placeholder="Search levels or creators…">
+</div>
+<div class="grid" id="grid"></div>
+
+<dialog id="viewDlg"><div id="mBody"></div></dialog>
+
+<dialog id="setDlg">
+  <h3 style="margin-top:0">Admin settings</h3>
+  <p class="sub">Create a fine-grained token at GitHub → Settings → Developer settings, limited to this repo with <b>Contents: Read and write</b>. It is stored only in this browser.</p>
+  <label>Repository (owner/name)</label><input id="cRepo">
+  <label>Branch</label><input id="cBranch">
+  <label>Data file path</label><input id="cPath">
+  <label>Token</label><input id="cToken" type="password" placeholder="github_pat_...">
+  <div class="actions">
+    <button class="ghost" id="clearTok">Log out</button>
+    <button class="ghost" onclick="setDlg.close()">Cancel</button>
+    <button id="saveSet">Save</button>
+  </div>
+</dialog>
+
+<dialog id="addDlg">
+  <h3 style="margin-top:0">Add level</h3>
+  <label>Name</label><input id="fName">
+  <label>Level ID</label><input id="fId">
+  <label>Creator</label><input id="fCreator">
+  <label>Verifier</label><input id="fVerifier">
+  <label>Verification video (YouTube link)</label><input id="fVideo">
+  <label>Position (blank = bottom)</label><input id="fPos" type="number" min="1">
+  <div class="actions">
+    <button class="ghost" onclick="addDlg.close()">Cancel</button>
+    <button id="saveAdd">Add &amp; commit</button>
+  </div>
+</dialog>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const TABS=[['Main',1,15],['Extended',16,30],['Legacy',31,Infinity]]; // rank ranges, edit freely
+const parts=location.pathname.split('/').filter(Boolean);
+const defRepo=location.hostname.endsWith('github.io')?`${location.hostname.split('.')[0]}/${parts[0]||location.hostname}`:'';
+let cfg=Object.assign({repo:defRepo,branch:'main',path:'data/levels.json',token:''},
+  (()=>{try{return JSON.parse(localStorage.getItem('dl_cfg'))||{}}catch(e){return{}}})());
+let levels=[],tab=0,cur=-1,query='';
+
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m&&m[1]};
+const points=r=>(Math.round(1000*Math.pow(0.94,r-1))/10).toFixed(2); // #1 = 100, -6% per rank
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3500)};
+
+function card(l,i,n){
+  const v=ytId(l.video);
+  const th=v?`<img loading="lazy" alt="" src="https://img.youtube.com/vi/${v}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v}/hqdefault.jpg'">`:`<div class="ph">${esc(l.name)}</div>`;
+  return `<article class="card ${i<3?'r'+(i+1):''}" style="animation-delay:${n*60}ms" onclick="openL(${i})">
+    <div class="th">${th}<span class="badge">#${i+1}</span></div>
+    <div class="body"><h3>${esc(l.name)}</h3>
+    <div class="sub">published by <u>${esc(l.creator)}</u></div>
+    <div class="pts">${points(i+1)} points</div></div></article>`;
+}
+
+function render(){
+  $('addBtn').style.display=cfg.token?'':'none';
+  const creators=new Set(levels.map(l=>l.creator).filter(Boolean)).size;
+  $('chips').innerHTML=`<span class="chip"><b>${levels.length}</b> levels</span><span class="chip"><b>${creators}</b> creators</span>`+
+    (levels[0]?`<span class="chip">#1 <b>${esc(levels[0].name)}</b></span>`:'');
+  $('tabs').innerHTML=TABS.map((t,i)=>{const n=levels.filter((_,j)=>j+1>=t[1]&&j+1<=t[2]).length;
+    return `<div class="tab ${i===tab?'on':''}" onclick="tab=${i};render()">${t[0]} <small>${n}</small></div>`}).join('');
+  const t=TABS[tab],qq=query.toLowerCase();
+  const rows=levels.map((l,i)=>[l,i]).filter(([l,i])=>i+1>=t[1]&&i+1<=t[2]&&
+    (!qq||(l.name+' '+l.creator).toLowerCase().includes(qq)));
+  $('grid').innerHTML=rows.length?rows.map(([l,i],n)=>card(l,i,n)).join(''):'<div class="empty">No levels here yet.</div>';
+}
+
+function openL(i){
+  cur=i;const l=levels[i],v=ytId(l.video);
+  $('mBody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+    <div><div class="sub">#${i+1}</div><h2 style="margin:0;font:700 30px Oswald,sans-serif">${esc(l.name)}</h2>
+    <div class="sub">published by <u>${esc(l.creator)}</u></div></div>
+    <button class="ghost" onclick="viewDlg.close()">✕</button></div>
+    ${v?`<iframe class="vid" src="https://www.youtube.com/embed/${v}" allowfullscreen></iframe>`:'<div style="height:12px"></div>'}
+    <div class="stats">
+      <div class="stat"><b>Level ID</b>${esc(l.id)||'—'}</div>
+      <div class="stat"><b>Verifier</b>${esc(l.verifier)||'—'}</div>
+      <div class="stat"><b>Points</b>${points(i+1)}</div></div>
+    ${cfg.token?`<div class="actions"><button class="ghost" onclick="move(-1)">↑ Up</button><button class="ghost" onclick="move(1)">↓ Down</button><button class="danger" onclick="del()">Remove</button></div>`:''}`;
+  if(!viewDlg.open)viewDlg.showModal();
+}
+
+async function load(){
+  try{levels=await (await fetch(cfg.path+'?t='+Date.now())).json()}
+  catch(e){levels=[];toast('Could not load '+cfg.path)}
+  render();
+}
+
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function commit(msg){
+  if(!cfg.token||!cfg.repo)return toast('Set up admin first'),false;
+  const url=`https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+  const h={Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'};
+  try{
+    const g=await fetch(`${url}?ref=${cfg.branch}`,{headers:h});
+    const sha=g.ok?(await g.json()).sha:undefined;
+    const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:msg,content:b64(JSON.stringify(levels,null,2)+'\n'),branch:cfg.branch,sha})});
+    if(!p.ok)throw new Error((await p.json()).message);
+    toast('Committed! Live site updates in about a minute.');return true;
+  }catch(e){toast('Commit failed: '+e.message);return false}
+}
+
+$('q').oninput=e=>{query=e.target.value;render()};
+const setTheme=t=>{document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'🌙':'☀️';localStorage.setItem('dl_theme',t)};
+setTheme(localStorage.getItem('dl_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('setBtn').onclick=()=>{$('cRepo').value=cfg.repo;$('cBranch').value=cfg.branch;$('cPath').value=cfg.path;$('cToken').value=cfg.token;setDlg.showModal()};
+$('saveSet').onclick=()=>{cfg={repo:$('cRepo').value.trim(),branch:$('cBranch').value.trim()||'main',path:$('cPath').value.trim()||'data/levels.json',token:$('cToken').value.trim()};
+  localStorage.setItem('dl_cfg',JSON.stringify(cfg));setDlg.close();render()};
+$('clearTok').onclick=()=>{cfg.token='';localStorage.setItem('dl_cfg',JSON.stringify(cfg));setDlg.close();render()};
+$('addBtn').onclick=()=>{['fName','fId','fCreator','fVerifier','fVideo','fPos'].forEach(i=>$(i).value='');addDlg.showModal()};
+$('saveAdd').onclick=async()=>{
+  const l={name:$('fName').value.trim(),id:$('fId').value.trim(),creator:$('fCreator').value.trim(),verifier:$('fVerifier').value.trim(),video:$('fVideo').value.trim()};
+  if(!l.name)return toast('Name is required');
+  const pos=Math.min(Math.max(parseInt($('fPos').value)||levels.length+1,1),levels.length+1);
+  levels.splice(pos-1,0,l);addDlg.close();render();
+  await commit(`Add ${l.name} at #${pos}`);
+};
+async function del(){
+  if(!confirm('Remove '+levels[cur].name+'?'))return;
+  const n=levels.splice(cur,1)[0].name;viewDlg.close();render();await commit('Remove '+n);
+}
+async function move(d){
+  const j=cur+d;if(j<0||j>=levels.length)return;
+  [levels[cur],levels[j]]=[levels[j],levels[cur]];const n=levels[j].name;render();openL(j);await commit(`Move ${n} to #${j+1}`);
+}
+load();
+</script>
+</body>
+</html>
